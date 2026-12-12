@@ -229,7 +229,10 @@ public class MainActivity extends Activity {
         header.addView(statusPill);
         root.addView(header);
 
-        TextView sub = text("盯着电视有没有偷偷往外传数据 · 本机转发不出门，不会误报", 16, MUTED, false);
+        String ver = "";
+        try { ver = " v" + getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
+        catch (Exception ignored) {}
+        TextView sub = text("盯着电视有没有偷偷往外传数据 · 本机转发不出门，不会误报" + ver, 16, MUTED, false);
         sub.setPadding(0, dp(4), 0, dp(14));
         root.addView(sub);
 

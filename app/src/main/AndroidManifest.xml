@@ -18,11 +18,15 @@
     <application
         android:label="电视流量守卫"
         android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher"
+        android:banner="@drawable/banner"
         android:allowBackup="false"
         android:theme="@android:style/Theme.Material.NoActionBar">
 
         <activity
             android:name=".MainActivity"
+            android:icon="@drawable/ic_launcher"
+            android:banner="@drawable/banner"
             android:exported="true"
             android:screenOrientation="landscape"
             android:configChanges="keyboardHidden|orientation|screenSize">
