@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.content.pm.ApplicationInfo;
@@ -19,7 +20,9 @@ import android.provider.Settings;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -58,6 +61,21 @@ public class MainActivity extends Activity {
     // 排行页可刷新控件
     private final List<TextView> rankRows = new ArrayList<>();
     private int rankCount = -1;
+    private final java.util.Map<String, Drawable> iconCache = new java.util.HashMap<>();
+
+    /** 取应用图标（带缓存），取不到返回 null。 */
+    private Drawable appIcon(String pkg) {
+        Drawable d = iconCache.get(pkg);
+        if (d != null) return d;
+        try {
+            d = getPackageManager().getApplicationIcon(pkg);
+            d.setBounds(0, 0, dp(52), dp(52));
+            iconCache.put(pkg, d);
+            return d;
+        } catch (Exception e) {
+            return null;
+        }
+    }
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable refresher = new Runnable() {
@@ -163,9 +181,25 @@ public class MainActivity extends Activity {
             items[i] = (blocked.contains(ai.packageName) ? "✓ 已管控  " : "○ 未管控  ")
                     + pm.getApplicationLabel(ai);
         }
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(
+                this, android.R.layout.simple_list_item_1, items) {
+            @Override public View getView(int pos, View convertView,
+                                          android.view.ViewGroup parent) {
+                TextView tv = (TextView) super.getView(pos, convertView, parent);
+                tv.setTextSize(19);
+                tv.setPadding(dp(18), dp(12), dp(18), dp(12));
+                Drawable icon = appIcon(list.get(pos).packageName);
+                if (icon != null) {
+                    icon.setBounds(0, 0, dp(44), dp(44));
+                    tv.setCompoundDrawables(icon, null, null, null);
+                    tv.setCompoundDrawablePadding(dp(14));
+                }
+                return tv;
+            }
+        };
         new AlertDialog.Builder(this)
                 .setTitle("选择要管控的应用（点一下切换）")
-                .setItems(items, new DialogInterface.OnClickListener() {
+                .setAdapter(adapter, new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int which) {
                         ApplicationInfo ai = list.get(which);
                         toggleBlocked(ai.packageName,
@@ -379,7 +413,12 @@ public class MainActivity extends Activity {
             final TrafficEngine.AppTraffic at = list.get(i);
             Button row = tvButton(rankText(i, at), 17);
             row.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-            row.setPadding(dp(18), dp(8), dp(18), dp(8));
+            row.setPadding(dp(18), dp(10), dp(18), dp(10));
+            Drawable icon = appIcon(at.pkg);
+            if (icon != null) {
+                row.setCompoundDrawables(icon, null, null, null);
+                row.setCompoundDrawablePadding(dp(16));
+            }
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.setMargins(0, dp(3), 0, dp(3));
             row.setOnClickListener(new View.OnClickListener() {
@@ -416,6 +455,9 @@ public class MainActivity extends Activity {
                 .setItems(items, new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int which) {
                         if (which == 0) {
+                            toggleBlocked(at.pkg, at.name);
+                            showTab(1);
+                        } else if (which == 1) {
                             try {
                                 Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                                         Uri.parse("package:" + at.pkg));

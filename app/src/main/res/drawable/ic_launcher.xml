@@ -2,12 +2,25 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#0E1622"
-        android:pathData="M0,0h108v108h-108z"/>
-    <path android:fillColor="#1A2636" android:strokeColor="#81C784" android:strokeWidth="3"
-        android:pathData="M54,10 L90,25 L90,52 C90,74 75,89 54,98 C33,89 18,74 18,52 L18,25 Z"/>
+    <!-- 底：深蓝圆角方块 -->
+    <path android:fillColor="#10233B"
+        android:pathData="M14,4 L94,4 A10,10 0 0 1 104,14 L104,94 A10,10 0 0 1 94,104 L14,104 A10,10 0 0 1 4,94 L4,14 A10,10 0 0 1 14,4 Z"/>
+    <path android:fillColor="#16304F"
+        android:pathData="M14,4 L94,4 A10,10 0 0 1 104,14 L104,54 L4,54 L4,14 A10,10 0 0 1 14,4 Z"/>
+    <!-- 盾牌 -->
+    <path android:fillColor="#1D3A5F" android:strokeColor="#4FC3F7" android:strokeWidth="3.5"
+        android:pathData="M54,12 L86,24 L86,50 C86,72 72,87 54,96 C36,87 22,72 22,50 L22,24 Z"/>
+    <path android:fillColor="#24476F"
+        android:pathData="M54,17 L81,27 L81,50 C81,69 69,82 54,90 C39,82 27,69 27,50 L27,27 Z"/>
+    <!-- 上行箭头（橙） -->
     <path android:fillColor="#FFB74D"
-        android:pathData="M43,32 L54,20 L65,32 L58,32 L58,52 L50,52 L50,32 Z"/>
+        android:pathData="M42,44 L54,29 L66,44 L59,44 L59,60 L49,60 L49,44 Z"/>
+    <!-- 下行箭头（绿） -->
     <path android:fillColor="#81C784"
-        android:pathData="M43,60 L65,60 L54,74 Z"/>
+        android:pathData="M40,66 L68,66 L54,80 Z"/>
+    <!-- 两侧信号点 -->
+    <path android:fillColor="#4FC3F7"
+        android:pathData="M33,38 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+    <path android:fillColor="#4FC3F7"
+        android:pathData="M75,38 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
 </vector>
