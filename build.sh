@@ -23,7 +23,7 @@ echo "== 编译资源 =="
   --manifest app/src/main/AndroidManifest.xml \
   --java build/gen \
   --min-sdk-version 23 --target-sdk-version 34 \
-  --version-code 10 --version-name 1.6.2 \
+  --version-code 11 --version-name 1.7 \
   build/res.zip
 
 echo "== 编译源码 =="

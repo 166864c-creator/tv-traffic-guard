@@ -344,6 +344,18 @@ public final class TrafficEngine {
             lastSource = uidDebug;
         }
 
+        // 特殊 uid 也进排行：ADB 投屏（甲壳虫把电视画面传到手机）走 shell，
+        // 不显示的话总上行很高、排行却对不上，还会误报。
+        int[] specialUids = {2000, 1000, 0};
+        for (int suid : specialUids) {
+            if (counters.containsKey(suid) && !uidApp.containsKey(suid)) {
+                ApplicationInfo ai = new ApplicationInfo();
+                ai.packageName = "special:" + suid;
+                ai.uid = suid;
+                uidApp.put(suid, ai);
+            }
+        }
+
         for (Map.Entry<Integer, ApplicationInfo> e : uidApp.entrySet()) {
             int uid = e.getKey();
             long[] counter = counters.get(uid);
@@ -358,7 +370,10 @@ public final class TrafficEngine {
                 at.pkg = e.getValue().packageName;
                 CharSequence label = null;
                 try { label = pm.getApplicationLabel(e.getValue()); } catch (Exception ignored) {}
-                at.name = label != null ? label.toString() : at.pkg;
+                if (at.pkg.equals("special:2000")) at.name = "ADB投屏/调试（甲壳虫等）";
+                else if (at.pkg.equals("special:1000")) at.name = "系统";
+                else if (at.pkg.equals("special:0")) at.name = "系统底层";
+                else at.name = label != null ? label.toString() : at.pkg;
                 byUid.put(uid, at);
             }
             at.whitelisted = white.contains(at.pkg);
